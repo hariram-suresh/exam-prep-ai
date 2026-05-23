@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Exam Prep AI</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <div class="container">
+
+        <div class="hero">
+
+            <h1>
+                Exam Prep AI
+            </h1>
+
+            <p>
+                Upload your syllabus and generate AI-powered exam notes instantly.
+            </p>
+
+        </div>
+
+
+        <div class="upload-box">
+
+            <input type="file"
+                   id="pdfFile"
+                   hidden>
+
+            <button class="choose-btn"
+                    onclick="document.getElementById('pdfFile').click()">
+
+                Choose PDF
+
+            </button>
+
+            <span id="fileName">
+                No file selected
+            </span>
+
+            <button class="generate-btn"
+                    onclick="uploadPDF()">
+
+                Generate Notes
+
+            </button>
+
+        </div>
+
+
+        <div id="loader"
+             class="loader hidden">
+
+            <div class="spinner"></div>
+
+            <p id="loaderText">
+                Initializing AI Agents...
+            </p>
+
+        </div>
+
+
+        <div id="results"
+             class="results-grid">
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
