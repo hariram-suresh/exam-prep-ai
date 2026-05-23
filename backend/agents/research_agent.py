@@ -1,6 +1,11 @@
 import os
+
 from tavily import TavilyClient
 from dotenv import load_dotenv
+
+from rag.retriever import (
+    store_chunks
+)
 
 load_dotenv()
 
@@ -12,19 +17,26 @@ client = TavilyClient(
 def search_topic(topic):
 
     result = client.search(
+
         query=f"{topic} explained for university exams",
+
         search_depth="basic",
+
         max_results=3
     )
 
-    combined_content = ""
+    chunks = []
 
     for item in result["results"]:
 
         content = item.get("content", "")
 
-        combined_content += (
-            content[:1000] + "\n"
-        )
+        short_content = content[:1200]
 
-    return combined_content
+        chunks.append(short_content)
+
+    # STORE INSIDE VECTOR DB
+
+    store_chunks(topic, chunks)
+
+    return chunks

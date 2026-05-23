@@ -182,3 +182,49 @@ body{
 .result-card button{
     margin-top:20px;
 }
+
+.toast{
+
+    position:fixed;
+
+    bottom:30px;
+
+    right:30px;
+
+    background:rgba(15,23,42,0.95);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    padding:16px 24px;
+
+    border-radius:14px;
+
+    color:white;
+
+    font-weight:600;
+
+    backdrop-filter:blur(10px);
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+
+    z-index:9999;
+
+    animation:slideIn 0.3s ease;
+}
+
+.hidden{
+    display:none;
+}
+
+@keyframes slideIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}

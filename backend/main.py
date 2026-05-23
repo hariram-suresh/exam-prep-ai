@@ -9,6 +9,8 @@ from agents.planner_agent import extract_topics
 from agents.research_agent import search_topic
 from agents.summary_agent import generate_notes
 
+from rag.retriever import retrieve_chunks
+
 app = FastAPI()
 
 app.add_middleware(
@@ -89,22 +91,57 @@ async def generate_topic_notes(
 
         topic = request.topic
 
-        web_content = search_topic(topic)
+        # ---------- CHECK VECTOR DB ---------- #
+
+        chunks = retrieve_chunks(topic)
+
+        retrieval_source = ""
+
+        # ---------- IF CACHE MISS ---------- #
+
+        if not chunks:
+
+            print(
+                "No cached chunks found. Searching web..."
+            )
+
+            retrieval_source = "web"
+
+            chunks = search_topic(topic)
+
+        # ---------- CACHE HIT ---------- #
+
+        else:
+
+            print(
+                "Using cached vector DB chunks..."
+            )
+
+            retrieval_source = "vector_db"
+
+        # ---------- GENERATE NOTES ---------- #
 
         notes = generate_notes(
             topic,
-            web_content
+            chunks
         )
 
         return {
+
             "status": "success",
+
             "topic": topic,
-            "notes": notes
+
+            "notes": notes,
+
+            "source": retrieval_source
         }
 
     except Exception as e:
 
         return {
+
             "status": "error",
+
             "message": str(e)
         }

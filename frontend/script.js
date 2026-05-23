@@ -13,6 +13,22 @@ const loaderText =
 const resultsDiv =
     document.getElementById("results");
 
+const toast =
+    document.getElementById("toast");
+
+function showToast(message){
+
+    toast.textContent = message;
+
+    toast.classList.remove("hidden");
+
+    setTimeout(() => {
+
+        toast.classList.add("hidden");
+
+    }, 3000);
+}
+
 
 fileInput.addEventListener("change", () => {
 
@@ -150,6 +166,20 @@ async function generateNotes(topic, card){
 
         const data = await response.json();
 
+        if(data.source === "vector_db"){
+
+    showToast(
+        "Retrieved from Vector Database ⚡"
+    );
+}
+
+else{
+
+    showToast(
+        "Fetched from Live Web Search 🌐"
+    );
+}
+
         loader.classList.add("hidden");
 
         if(data.status === "error"){
@@ -159,15 +189,35 @@ async function generateNotes(topic, card){
             return;
         }
 
-        card.innerHTML = `
+        const sourceLabel =
 
-            <h2>${data.topic}</h2>
+    data.source === "vector_db"
 
-            <div class="notes">
-                ${data.notes}
-            </div>
+    ? "Vector Database Cache ⚡"
 
-        `;
+    : "Live Web Search 🌐";
+
+
+card.innerHTML = `
+
+    <h2>${data.topic}</h2>
+
+    <p style="
+        margin-bottom:15px;
+        color:#60a5fa;
+        font-weight:600;
+    ">
+
+        Source:
+        ${sourceLabel}
+
+    </p>
+
+    <div class="notes">
+        ${data.notes}
+    </div>
+
+`;
 
     }
 
