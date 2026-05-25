@@ -17,3 +17,6 @@ backend/uploads/
 
 # Mac
 .DS_Store
+
+#ChromaDB
+backend/chroma_db/
